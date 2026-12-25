@@ -78,7 +78,7 @@ Semua role dapat mengakses tiket lintas lokasi. Tidak ada pembatasan data berdas
 7. Foto wajib diunggah pada tahap sebelum, selama, dan setelah pekerjaan.
 8. Pada tahap akhir sebelum Close, claimer mencatat daftar manpower yang benar-benar mengerjakan tiket. Tidak ada pencatatan manpower saat mulai atau di tengah pekerjaan.
 9. Claimer melengkapi catatan akhir, checklist, part, dan dokumentasi tambahan jika diperlukan.
-10. Claimer menutup tiket. Tidak ada tahap verifikasi Supervisor.
+10. Admin menutup tiket. Hak penutupan tiket merupakan kewenangan mutlak Admin. Tidak ada tahap verifikasi Supervisor.
 
 ### 5.2 Unplanned Maintenance
 
@@ -89,7 +89,7 @@ Semua role dapat mengakses tiket lintas lokasi. Tidak ada pembatasan data berdas
 5. Pelaksanaan, checklist, foto, part, dan catatan mengikuti aturan formulir pekerjaan bersama.
 6. Manpower dicatat pada tahap akhir sebelum tiket ditutup oleh Admin.
 
-**NEEDS CONFIRMATION:** Unplanned Maintenance tidak memiliki claimer karena tidak melalui claim awal. Perlu ditetapkan apakah pengguna yang memulai/membuat Unplanned Maintenance menjadi pihak yang berwenang mencatat manpower dan menutup tiket, atau ada aturan lain.
+Unplanned Maintenance tidak melalui claim awal. Pengguna yang memulai pekerjaan mencatat daftar manpower pada tahap akhir. Hak menutup tiket tetap mutlak pada Admin.
 
 ### 5.3 Pending
 
@@ -104,6 +104,7 @@ Semua role dapat mengakses tiket lintas lokasi. Tidak ada pembatasan data berdas
 
 - Tiket Closed tampil pada daftar Closed dan menampilkan atribut Planned atau Unplanned.
 - Tiket Closed tidak dapat dibuka kembali.
+- Hak menutup Planned maupun Unplanned Maintenance hanya dimiliki Admin.
 - Pembatalan hanya dapat dilakukan Admin dan wajib disertai catatan alasan.
 - Pembatalan berbeda dari penghapusan permanen.
 - Penghapusan permanen hanya dilakukan Admin setelah Admin membuat pencatatan manual secara offline. Tidak ada soft delete dan tidak ada pemulihan dari aplikasi setelah penghapusan permanen.
@@ -242,7 +243,9 @@ Semua role dapat mengakses tiket lintas lokasi. Tidak ada pembatasan data berdas
 - Tidak ada pencatatan manpower saat mulai atau di tengah pekerjaan.
 - Manpower dicatat satu kali pada tahap akhir sebagai daftar siapa saja yang mengerjakan tiket.
 - Untuk Planned Maintenance, pencatatan manpower dilakukan oleh claimer.
+- Untuk Unplanned Maintenance, pengguna yang memulai pekerjaan mencatat manpower pada tahap akhir.
 - Setelah Closed, hanya Admin dapat mengubah daftar manpower.
+- Hak penutupan seluruh tiket merupakan kewenangan mutlak Admin.
 
 ### 7.3 Checklist and completion
 
@@ -281,7 +284,8 @@ MTBF unit = jumlah seluruh interval HM valid unit tersebut ÷ jumlah interval va
 
 - MTTR berarti rata-rata durasi pengerjaan tiket.
 - Waktu antre dan waktu menunggu tidak dihitung sebagai durasi pengerjaan.
-- Pending mengembalikan tiket ke antrean dan pekerjaan dimulai kembali dari awal setelah claim ulang.
+- Tiket hanya boleh Pending satu kali. Setelah kembali dikerjakan, tiket tidak dapat Pending lagi.
+- MTTR menjumlahkan durasi kerja aktif sebelum Pending dan durasi kerja aktif setelah tiket di-claim kembali sampai selesai; waktu antre/menunggu selama Pending tidak dihitung.
 
 **Business rule:** Tiket hanya boleh Pending satu kali. Setelah kembali dikerjakan, tiket tidak dapat Pending lagi. MTTR menghitung durasi kerja aktif sebelum Pending ditambah durasi kerja aktif setelah dilanjutkan sampai selesai; waktu antre/menunggu selama Pending tidak dihitung.
 
