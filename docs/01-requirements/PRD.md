@@ -151,9 +151,9 @@ Unplanned Maintenance tidak melalui claim awal. Pengguna yang memulai pekerjaan 
 | FR-023 | Item checklist wajib harus dipenuhi untuk menyelesaikan tiket; item opsional boleh tidak dicentang. | Must |
 | FR-024 | Technician/Supervisor/Admin dapat menambahkan catatan pekerjaan bebas secara opsional di luar checklist. | Should |
 | FR-025 | Catatan informasi tiket (catatan awal) dan catatan pekerjaan (informasi tambahan sebelum submit/Close) disimpan sebagai bagian yang berbeda. | Must |
-| FR-026 | Foto minimal satu wajib pada tahap sebelum pekerjaan. | Must |
-| FR-027 | Foto minimal satu wajib pada tahap selama pekerjaan. | Must |
-| FR-028 | Foto minimal satu wajib pada tahap setelah pekerjaan. | Must |
+| FR-026 | Tepat satu foto wajib diunggah pada tahap sebelum pekerjaan. | Must |
+| FR-027 | Tepat satu foto wajib diunggah pada tahap selama pekerjaan. | Must |
+| FR-028 | Tepat satu foto wajib diunggah pada tahap setelah pekerjaan. | Must |
 | FR-029 | Maksimal tiga foto dokumentasi tambahan opsional dapat ditambahkan pada tahap akhir sebelum Close. | Must |
 | FR-030 | Catatan troubleshooting wajib tersedia pada penyelesaian tiket. | Must |
 | FR-031 | Catatan action wajib tersedia pada penyelesaian tiket. | Must |
@@ -173,6 +173,7 @@ Unplanned Maintenance tidak melalui claim awal. Pengguna yang memulai pekerjaan 
 | FR-040 | Catatan part yang diinput manual masuk ke daftar verifikasi Admin. | Must |
 | FR-041 | Admin memutuskan apakah catatan part manual menjadi item inventaris tetap atau digunakan untuk memperbaiki keterangan part yang sudah ada. | Must |
 | FR-042 | Jika checklist menyatakan terjadi penggantian suku cadang, catatan penggunaan/penggantian part wajib dilengkapi. | Must |
+| FR-042A | Admin melakukan penerimaan dan penyesuaian inventaris secara manual; sistem mencatat nama part, kode part, tanggal, dan jumlah perubahan stok positif/negatif. | Must |
 
 ### 6.5 Pending, closure, cancellation, and deletion
 
@@ -181,7 +182,7 @@ Unplanned Maintenance tidak melalui claim awal. Pengguna yang memulai pekerjaan 
 | FR-043 | Admin mengelola daftar alasan Pending; pilihan Other tersedia. | Must |
 | FR-044 | Tiket Pending kembali ke antrean dengan atribut dan alasan Pending yang terlihat. | Must |
 | FR-045 | Claim ulang tiket Pending memulai ulang proses pekerjaan dari awal. | Must |
-| FR-046 | Ticket claimer menutup tiket setelah seluruh persyaratan penyelesaian dipenuhi. | Must |
+| FR-046 | Hanya Admin yang dapat menutup tiket setelah seluruh persyaratan penyelesaian dipenuhi. | Must |
 | FR-047 | Tiket Closed tidak dapat dibuka kembali. | Must |
 | FR-048 | Hanya Admin yang dapat membatalkan tiket dan Admin wajib mengisi alasan pembatalan. | Must |
 | FR-049 | Hanya Admin yang dapat menghapus tiket secara permanen. | Must |
@@ -224,6 +225,7 @@ Unplanned Maintenance tidak melalui claim awal. Pengguna yang memulai pekerjaan 
 | FR-071 | Dashboard menampilkan jumlah penggunaan suku cadang. | Must |
 | FR-072 | Dashboard menyediakan filter periode. | Must |
 | FR-073 | Sistem menyimpan riwayat seluruh tiket Closed sebagai sumber data analitik per unit. | Must |
+| FR-074 | HM saat tiket dibuat dan saat tiket diselesaikan diinput serta divalidasi secara manual oleh Admin; sistem tidak menghitung HM otomatis. | Must |
 
 ## 7. Business Rules
 
@@ -252,7 +254,7 @@ Unplanned Maintenance tidak melalui claim awal. Pengguna yang memulai pekerjaan 
 - Admin mengelola checklist dan menentukan item wajib atau opsional.
 - Item wajib harus dipenuhi sebelum tiket dapat ditutup.
 - Item opsional tidak menghalangi penutupan jika tidak dicentang.
-- Foto sebelum, selama, dan setelah pekerjaan masing-masing wajib minimal satu.
+- Tepat satu foto wajib pada masing-masing tahap: sebelum, selama, dan setelah pekerjaan.
 - Maksimal tiga foto tambahan opsional hanya tersedia pada tahap akhir sebelum Close.
 - Catatan troubleshooting dan action wajib diisi sebelum penutupan.
 - Jika Pending, alasan Pending wajib dipilih/diisi.
@@ -276,7 +278,7 @@ MTBF interval (HM) = HM saat tiket baru dibuat − HM saat tiket sebelumnya sele
 Rumus rata-rata per unit:
 MTBF unit = jumlah seluruh interval HM valid unit tersebut ÷ jumlah interval valid.
 
-**Confirmed — HM saat selesai:** HM wajib dicatat saat menyelesaikan tiket. Nilai HM saat tiket dibuat dan HM saat tiket diselesaikan disimpan sebagai peristiwa terpisah untuk perhitungan interval MTBF. Cara validasi nilai HM masih perlu ditentukan pada Architecture.
+**Confirmed — HM saat selesai:** HM wajib dicatat saat menyelesaikan tiket. Nilai HM saat tiket dibuat dan HM saat tiket diselesaikan disimpan sebagai peristiwa terpisah untuk perhitungan interval MTBF. Validasi nilai HM dilakukan secara manual oleh Admin. Sistem tidak menghitung, memperkirakan, atau memvalidasi kewajaran HM secara otomatis. Sistem tetap dapat menghitung interval dan metrik MTBF dari nilai HM yang telah dimasukkan dan divalidasi.
 
 **Rekomendasi yang ditetapkan dalam PRD:** MTBF per unit dihitung sebagai rata-rata interval HM valid pada unit tersebut. MTBF gabungan armada dihitung dengan pooled mean: total seluruh interval HM valid dari seluruh unit dibagi jumlah interval valid. Tampilkan juga MTBF per unit agar nilai gabungan tidak menyembunyikan unit dengan frekuensi perbaikan tinggi. Interval valid = HM saat tiket berikutnya dibuat dikurangi HM saat tiket sebelumnya selesai, untuk unit yang sama.
 
@@ -324,10 +326,11 @@ Field yang telah ditetapkan:
 - Nomor WO (opsional, manual).
 - Catatan informasi tiket/catatan awal.
 - Catatan pekerjaan.
-- HM saat tiket dibuat.
+- HM saat tiket dibuat (diinput dan divalidasi manual oleh Admin).
+- HM saat tiket diselesaikan (diinput dan divalidasi manual oleh Admin).
 - Status dan alasan Pending bila berlaku.
-- Foto sebelum, selama, dan sesudah.
-- Maksimal tiga foto tambahan pada tahap akhir.
+- Tepat satu foto wajib sebelum, selama, dan sesudah pekerjaan.
+- Maksimal tiga foto tambahan opsional pada tahap akhir.
 - Checklist dan hasil checklist.
 - Troubleshooting dan action.
 - Penggunaan suku cadang.
@@ -352,7 +355,7 @@ Data yang ditetapkan untuk pemakaian:
 - Kondisi.
 - Foto jika terjadi penggantian.
 
-Sistem harus mengelola inventaris/stok. Rincian proses penerimaan stok, penyesuaian stok, dan otorisasi transaksi inventaris belum ditetapkan.
+Penerimaan dan penyesuaian inventaris dilakukan secara manual oleh Admin. Sistem mencatat setiap transaksi penambahan atau pengurangan stok dengan nama part, kode part, tanggal transaksi, dan jumlah perubahan. Penambahan dicatat sebagai nilai positif dan pengurangan sebagai nilai negatif. Pencatatan pemakaian part pada tiket tetap terhubung dengan riwayat inventaris.
 
 ### 8.5 Configuration
 
@@ -374,7 +377,9 @@ Konfigurasi yang dikelola Admin:
 | NFR-005 | Penghapusan tiket permanen tidak menyediakan pemulihan melalui aplikasi. | Confirmed |
 | NFR-006 | Aplikasi harus mendukung unggah foto pada tiga tahap pekerjaan. | Confirmed |
 | NFR-007 | Format ekspor laporan harus mendukung Excel dan PDF. | Confirmed |
-| NFR-008 | Bahasa antarmuka, performa, target ketersediaan, batas ukuran file, retensi data, backup, dan recovery belum ditentukan. | Needs confirmation |
+| NFR-008 | Sistem menyediakan backup data terjadwal, perlindungan akses berbasis role, koneksi terenkripsi, dan prosedur pemulihan data. Detail frekuensi, retensi, dan pengujian pemulihan mengikuti rekomendasi pada bagian NFR. | Recommended |
+| NFR-009 | Bahasa antarmuka, target performa, target ketersediaan, batas ukuran file, dan retensi data belum ditentukan. | Needs confirmation |
+| NFR-010 | Teknologi, database, hosting, dan integrasi belum ditentukan pada tahap PRD. | Not selected |
 | NFR-009 | Teknologi, database, hosting, dan integrasi belum ditentukan pada tahap PRD. | Not selected |
 
 ## 10. Integrations and Dependencies
@@ -403,7 +408,7 @@ Konfigurasi yang dikelola Admin:
 ### Assumptions requiring confirmation
 
 - Pengguna yang memulai Unplanned Maintenance menjadi pihak yang menutup tiket dan mencatat manpower.
-- Nilai HM saat tiket selesai akan dicatat agar interval MTBF dapat dihitung.
+- HM saat tiket dibuat dan selesai diinput serta divalidasi secara manual oleh Admin; sistem tidak menghitung nilai HM otomatis.
 - Penghitungan MTTR akan menggunakan durasi sesi kerja aktif agar waktu antre/Pending tidak dihitung.
 - Penghapusan permanen dilakukan melalui fungsi yang dibatasi khusus untuk Admin.
 
@@ -411,10 +416,10 @@ Konfigurasi yang dikelola Admin:
 
 Item berikut tidak menghalangi penyimpanan PRD draft, tetapi harus diselesaikan sebelum Architecture yang bergantung padanya:
 
-1. **Inventory movements:** Bagaimana penerimaan stok, penyesuaian stok, pengeluaran, dan koreksi inventaris dilakukan?
-2. **Other part handling:** Bagaimana stok dikurangi jika part manual belum menjadi item inventaris tetap?
-3. **Ticket edit boundary:** Batas edit pembuat tiket, Admin, dan perubahan setelah Closed perlu didefinisikan dalam matriks hak akses.
-4. **NFR:** Bahasa UI, target performa, ketersediaan, batas unggah foto, retensi, backup, dan recovery belum ditetapkan.
+1. **Inventory movements:** Proses penerimaan dan penyesuaian stok telah ditetapkan manual oleh Admin; detail pengeluaran stok otomatis dari penggunaan part pada tiket dan aturan koreksi stok masih perlu dipastikan.
+2. **Other part handling:** Bagaimana pencatatan pemakaian part Other memengaruhi stok sebelum Admin memutuskan apakah part menjadi item inventaris tetap?
+3. **Ticket edit boundary:** Hak edit Admin sudah ditetapkan tanpa batasan tahap/status. Hak edit pembuat tiket dan pengguna lain tetap mengikuti hak akses yang telah ditentukan.
+4. **NFR:** Bahasa UI, target performa, ketersediaan, batas ukuran file foto, dan retensi data masih perlu ditetapkan. Rekomendasi backup dan keamanan dicantumkan pada bagian NFR.
 5. **KKH baseline audit:** Beberapa parameter KKH/SK24J masih berstatus perlu audit pada dokumen baseline dan tidak boleh dianggap final hanya karena PRD ini dibuat.
 
 ## 13. MVP Scope and Priorities
@@ -434,7 +439,7 @@ Item berikut tidak menghalangi penyimpanan PRD draft, tetapi harus diselesaikan 
 11. Penggunaan suku cadang.
 12. Status Pending, antrean ulang, dan pengerjaan ulang dari awal.
 13. Pencatatan manpower hanya pada tahap akhir.
-14. Close oleh claimer sesuai jenis alur yang telah ditetapkan.
+14. Close tiket oleh Admin.
 15. Pembatalan oleh Admin.
 16. Koreksi Admin dan riwayat perubahan.
 17. Penghapusan permanen oleh Admin dengan pencatatan offline sebelumnya.
@@ -461,13 +466,13 @@ Urutan implementasi teknis, stack, dan pembagian vertical slice ditentukan pada 
 5. Form Planned dan Unplanned menggunakan struktur checklist dan catatan pekerjaan yang sama.
 6. Admin dapat mengubah checklist dan menentukan item wajib/opsional tanpa perubahan kode.
 7. Sistem menolak penutupan jika item wajib belum dipenuhi.
-8. Sistem menolak penutupan jika foto wajib pada salah satu dari tiga tahap belum tersedia.
+8. Sistem menolak penutupan jika foto tepat satu pada salah satu dari tiga tahap belum tersedia.
 9. Sistem membatasi foto tambahan opsional maksimal tiga dan hanya pada tahap akhir.
 10. Semua penggunaan part tercatat pada tiket dan terhubung ke inventaris.
 11. Tiket Pending kembali ke antrean dengan alasan Pending yang terlihat.
 12. Setelah claim ulang, tiket Pending memulai proses pekerjaan dari awal.
 13. Tidak ada pencatatan manpower selama pekerjaan; daftar manpower dicatat pada tahap akhir.
-14. Tidak ada proses verifikasi Supervisor sebelum Close.
+14. Tidak ada proses verifikasi Supervisor sebelum Close; hanya Admin yang dapat melakukan Close.
 15. Hanya Admin dapat membatalkan tiket, mengoreksi seluruh data, dan menghapus tiket permanen.
 16. Sebelum penghapusan permanen, Admin wajib menyatakan bahwa pencatatan offline telah dilakukan.
 17. Notifikasi in-app untuk tiket baru, Pending, dan Closed diterima oleh semua role.
