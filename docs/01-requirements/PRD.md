@@ -52,9 +52,9 @@ Fitur berikut tidak termasuk dalam ruang lingkup Discovery AC Service ini:
 
 | Role | Hak utama yang telah ditetapkan |
 |---|---|
-| Admin | Membuat Planned Maintenance; membuat Unplanned Maintenance; claim tiket; mengelola konfigurasi, checklist, alasan Pending, Master Data Unit dan suku cadang; membatalkan tiket; mengoreksi data tiket/pekerjaan; mengubah manpower setelah tiket Closed; menghapus tiket secara permanen setelah pencatatan offline. |
-| Supervisor | Membuat Unplanned Maintenance; claim tiket; mengerjakan tiket; menerima notifikasi. |
-| Technician | Membuat Unplanned Maintenance; claim tiket; mengerjakan tiket; menerima notifikasi. |
+| Admin | Membuat Planned Maintenance dan Unplanned Maintenance; claim tiket; mengelola konfigurasi, checklist, alasan Pending, Master Data Unit dan suku cadang; membatalkan tiket; mengoreksi data tiket/pekerjaan; mengubah manpower setelah tiket Closed; menghapus tiket secara permanen setelah pencatatan offline; memiliki hak mutlak untuk menutup seluruh tiket. |
+| Supervisor | Membuat Unplanned Maintenance; claim tiket Planned; mengerjakan tiket; menerima notifikasi; wajib mengisi KKH. |
+| Technician | Membuat Unplanned Maintenance; claim tiket Planned; mengerjakan tiket; menerima notifikasi; wajib mengisi KKH. |
 
 Semua role dapat mengakses tiket lintas lokasi. Tidak ada pembatasan data berdasarkan lokasi.
 
@@ -87,7 +87,7 @@ Semua role dapat mengakses tiket lintas lokasi. Tidak ada pembatasan data berdas
 3. Tidak ada claim awal dan tidak perlu mengambil tiket dari antrean.
 4. Tiket memiliki atribut jenis Unplanned Maintenance.
 5. Pelaksanaan, checklist, foto, part, dan catatan mengikuti aturan formulir pekerjaan bersama.
-6. Manpower dicatat pada tahap akhir sebelum tiket ditutup.
+6. Manpower dicatat pada tahap akhir sebelum tiket ditutup oleh Admin.
 
 **NEEDS CONFIRMATION:** Unplanned Maintenance tidak memiliki claimer karena tidak melalui claim awal. Perlu ditetapkan apakah pengguna yang memulai/membuat Unplanned Maintenance menjadi pihak yang berwenang mencatat manpower dan menutup tiket, atau ada aturan lain.
 
@@ -95,9 +95,10 @@ Semua role dapat mengakses tiket lintas lokasi. Tidak ada pembatasan data berdas
 
 1. Tiket dapat diubah menjadi Pending dengan memilih alasan dari daftar yang dikelola Admin; pilihan Other tersedia.
 2. Tiket Pending kembali ke antrean dan tetap memiliki atribut Pending serta alasan Pending.
-3. Setelah di-claim kembali, pekerjaan harus dimulai ulang dari awal.
-4. Riwayat pengerjaan sebelumnya tidak boleh dianggap sebagai penyelesaian pekerjaan.
-5. Tiket tetap merupakan tiket yang sama, kecuali ada keputusan berbeda pada tahap lanjutan.
+3. Setiap tiket hanya boleh berstatus Pending satu kali.
+4. Setelah di-claim kembali, pekerjaan harus dimulai ulang dari awal.
+5. Tiket yang sudah pernah Pending tidak boleh kembali Pending.
+6. Riwayat pengerjaan sebelumnya tetap menjadi riwayat tiket yang sama.
 
 ### 5.4 Closed dan Cancelled
 
@@ -272,9 +273,9 @@ MTBF interval (HM) = HM saat tiket baru dibuat − HM saat tiket sebelumnya sele
 Rumus rata-rata per unit:
 MTBF unit = jumlah seluruh interval HM valid unit tersebut ÷ jumlah interval valid.
 
-**NEEDS CONFIRMATION — HM saat selesai:** Agar interval di atas dapat dihitung, setiap tiket perlu memiliki nilai HM saat pekerjaan selesai. Pemilik produk telah menetapkan HM pada tiket baru dan HM terakhir di Master Data Unit, tetapi kewajiban field HM saat pekerjaan selesai serta cara validasinya perlu dikonfirmasi sebelum Architecture.
+**Confirmed — HM saat selesai:** HM wajib dicatat saat menyelesaikan tiket. Nilai HM saat tiket dibuat dan HM saat tiket diselesaikan disimpan sebagai peristiwa terpisah untuk perhitungan interval MTBF. Cara validasi nilai HM masih perlu ditentukan pada Architecture.
 
-**NEEDS CONFIRMATION — agregasi dashboard:** MTBF per unit telah ditetapkan. Cara menghitung satu angka MTBF gabungan seluruh armada (rata-rata seluruh interval atau rata-rata nilai MTBF per unit) belum ditetapkan.
+**Rekomendasi yang ditetapkan dalam PRD:** MTBF per unit dihitung sebagai rata-rata interval HM valid pada unit tersebut. MTBF gabungan armada dihitung dengan pooled mean: total seluruh interval HM valid dari seluruh unit dibagi jumlah interval valid. Tampilkan juga MTBF per unit agar nilai gabungan tidak menyembunyikan unit dengan frekuensi perbaikan tinggi. Interval valid = HM saat tiket berikutnya dibuat dikurangi HM saat tiket sebelumnya selesai, untuk unit yang sama.
 
 ### 7.5 MTTR
 
@@ -282,7 +283,7 @@ MTBF unit = jumlah seluruh interval HM valid unit tersebut ÷ jumlah interval va
 - Waktu antre dan waktu menunggu tidak dihitung sebagai durasi pengerjaan.
 - Pending mengembalikan tiket ke antrean dan pekerjaan dimulai kembali dari awal setelah claim ulang.
 
-**NEEDS CONFIRMATION:** Cara mengakumulasi durasi kerja ketika tiket beberapa kali Pending belum ditetapkan. Pencatatan waktu per sesi pekerjaan dapat diperlukan agar waktu antre tidak ikut dihitung.
+**Business rule:** Tiket hanya boleh Pending satu kali. Setelah kembali dikerjakan, tiket tidak dapat Pending lagi. MTTR menghitung durasi kerja aktif sebelum Pending ditambah durasi kerja aktif setelah dilanjutkan sampai selesai; waktu antre/menunggu selama Pending tidak dihitung.
 
 ### 7.6 Permanent deletion
 
@@ -334,7 +335,8 @@ Field yang telah ditetapkan:
 - Seluruh tiket Closed disimpan sebagai riwayat per unit.
 - Riwayat menjadi sumber MTTR, MTBF, part usage, dan laporan.
 - Tiket yang dihapus permanen tidak tersedia lagi sebagai data operasional.
-- Nilai HM pada saat pekerjaan selesai masih perlu dikonfirmasi sebagai field wajib.
+- HM saat tiket dibuat dan HM saat tiket diselesaikan wajib disimpan sebagai nilai terpisah.
+- Penghapusan tiket tidak mengubah catatan inventaris maupun riwayat transaksi inventaris.
 
 ### 8.4 Master Data Suku Cadang and inventory
 
@@ -374,6 +376,7 @@ Konfigurasi yang dikelola Admin:
 ## 10. Integrations and Dependencies
 
 - KKH/SK24J merupakan bagian dari aplikasi AC Service dan ditampilkan pada dashboard utama, bukan dashboard terpisah.
+- KKH wajib bagi Supervisor dan Technician; Admin tidak diwajibkan mengisi KKH.
 - Baseline KKH/SK24J berada pada dokumen Discovery terpisah: docs/01-discovery/kkh-sk24j.md.
 - Aturan KKH terkait kelayakan pekerja harus diselaraskan dengan hak claim semua role dan pembuatan Unplanned Maintenance oleh semua role sebelum Architecture.
 - Tidak ada integrasi eksternal yang telah disetujui.
@@ -404,17 +407,11 @@ Konfigurasi yang dikelola Admin:
 
 Item berikut tidak menghalangi penyimpanan PRD draft, tetapi harus diselesaikan sebelum Architecture yang bergantung padanya:
 
-1. **Unplanned closure owner:** Siapa yang berwenang menutup Unplanned Maintenance dan mencatat manpower karena tidak ada claim awal?
-2. **KKH eligibility boundary:** Bagaimana aturan kesiapan KKH berlaku untuk Admin, Supervisor, dan Technician ketika semua role dapat claim dan membuat Unplanned Maintenance?
-3. **HM at completion:** Apakah HM saat pekerjaan selesai wajib diisi pada setiap tiket, dan siapa yang memasukkan/memvalidasinya?
-4. **Fleet MTBF:** Bagaimana MTBF gabungan seluruh unit dihitung dari MTBF masing-masing unit?
-5. **MTTR with Pending:** Bagaimana durasi kerja aktif dijumlahkan ketika tiket Pending dan dikerjakan ulang dari awal?
-6. **Inventory movements:** Bagaimana penerimaan stok, penyesuaian, pengeluaran, dan koreksi inventaris dilakukan?
-7. **Other part handling:** Bagaimana stok dikurangi jika part manual belum menjadi item inventaris tetap?
-8. **Ticket edit boundary:** Batas edit pembuat tiket, Admin, dan perubahan setelah Closed perlu didefinisikan dalam matriks hak akses.
-9. **Permanent deletion side effects:** Apakah penghapusan tiket yang menggunakan part harus mengembalikan stok atau tidak? Belum ditetapkan.
-10. **NFR:** Bahasa UI, target performa, ketersediaan, batas unggah foto, retensi, backup, dan recovery belum ditetapkan.
-11. **KKH baseline audit:** Beberapa parameter KKH/SK24J masih berstatus perlu audit pada dokumen baseline dan tidak boleh dianggap final hanya karena PRD ini dibuat.
+1. **Inventory movements:** Bagaimana penerimaan stok, penyesuaian stok, pengeluaran, dan koreksi inventaris dilakukan?
+2. **Other part handling:** Bagaimana stok dikurangi jika part manual belum menjadi item inventaris tetap?
+3. **Ticket edit boundary:** Batas edit pembuat tiket, Admin, dan perubahan setelah Closed perlu didefinisikan dalam matriks hak akses.
+4. **NFR:** Bahasa UI, target performa, ketersediaan, batas unggah foto, retensi, backup, dan recovery belum ditetapkan.
+5. **KKH baseline audit:** Beberapa parameter KKH/SK24J masih berstatus perlu audit pada dokumen baseline dan tidak boleh dianggap final hanya karena PRD ini dibuat.
 
 ## 13. MVP Scope and Priorities
 
