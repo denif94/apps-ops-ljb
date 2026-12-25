@@ -375,13 +375,13 @@ Konfigurasi yang dikelola Admin:
 | NFR-003 | Perubahan konfigurasi harus memiliki version history. | Confirmed |
 | NFR-004 | Riwayat perubahan data tiket harus dapat ditelusuri selama data masih tersimpan. | Confirmed |
 | NFR-005 | Penghapusan tiket permanen tidak menyediakan pemulihan melalui aplikasi. | Confirmed |
-| NFR-006 | Aplikasi harus mendukung unggah foto pada tiga tahap pekerjaan. | Confirmed |
+| NFR-006 | Tepat satu foto wajib pada masing-masing tahap sebelum, selama, dan setelah pekerjaan; maksimal tiga foto tambahan opsional pada tahap akhir. | Confirmed |
 | NFR-007 | Format ekspor laporan harus mendukung Excel dan PDF. | Confirmed |
-| NFR-008 | Sistem menyediakan backup data terjadwal, perlindungan akses berbasis role, koneksi terenkripsi, dan prosedur pemulihan data. Detail frekuensi, retensi, dan pengujian pemulihan mengikuti rekomendasi pada bagian NFR. | Recommended |
-| NFR-009 | Bahasa antarmuka, target performa, target ketersediaan, batas ukuran file, dan retensi data belum ditentukan. | Needs confirmation |
-| NFR-010 | Teknologi, database, hosting, dan integrasi belum ditentukan pada tahap PRD. | Not selected |
-| NFR-009 | Teknologi, database, hosting, dan integrasi belum ditentukan pada tahap PRD. | Not selected |
-
+| NFR-008 | Sistem menerapkan kontrol akses berbasis role, koneksi terenkripsi, perlindungan kredensial, dan audit log untuk perubahan data. | Recommended |
+| NFR-009 | Backup otomatis harian; salinan backup terenkripsi dan disimpan terpisah dari sistem utama; retensi awal 30 hari; uji pemulihan minimal setiap tiga bulan. | Recommended |
+| NFR-010 | Keamanan mencakup HTTPS, hashing password yang kuat, pembatasan percobaan login, session management yang aman, validasi tipe dan ukuran file, serta pembatasan akses foto. | Recommended |
+| NFR-011 | Bahasa antarmuka, target performa, target ketersediaan, batas ukuran file, dan retensi data operasional belum ditentukan. | Needs confirmation |
+| NFR-012 | Teknologi, database, hosting, dan integrasi belum ditentukan pada tahap PRD. | Not selected |
 ## 10. Integrations and Dependencies
 
 - KKH/SK24J merupakan bagian dari aplikasi AC Service dan ditampilkan pada dashboard utama, bukan dashboard terpisah.
